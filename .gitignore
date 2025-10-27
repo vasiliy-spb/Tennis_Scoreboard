@@ -44,3 +44,4 @@ gradle/
 .DS_Store
 
 hibernate.properties
+notes.md

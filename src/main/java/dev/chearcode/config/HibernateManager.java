@@ -32,7 +32,7 @@ public class HibernateManager {
 
     private static SessionFactory buildSessionFactory() {
 
-        DatabaseConsoleManager.runConsoleServer(8082);
+//        DatabaseConsoleManager.runConsoleServer(8082);
 
         try {
             Properties properties = new Properties();
