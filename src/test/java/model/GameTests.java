@@ -1,12 +1,10 @@
 package model;
 
-import dev.chearcode.model.TennisLevel;
 import dev.chearcode.entity.Player;
 import dev.chearcode.model.Game;
+import dev.chearcode.model.TennisLevel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -25,9 +23,7 @@ public class GameTests {
     @BeforeEach
     protected void init() {
         player1 = new Player("Player_1");
-        player1.setId(1L);
         player2 = new Player("Player_2");
-        player2.setId(2L);
         game = new Game(player1, player2);
     }
 

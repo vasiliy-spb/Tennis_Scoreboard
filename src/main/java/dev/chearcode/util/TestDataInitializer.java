@@ -68,10 +68,7 @@ public class TestDataInitializer {
     }
 
     private void createMatch(Player player1, Player player2, Player winner) {
-        Match match = new Match();
-        match.setFirstPlayer(player1);
-        match.setSecondPlayer(player2);
-        match.setWinner(winner);
+        Match match = new Match(player1, player2, winner);
         matchRepository.save(match);
     }
 

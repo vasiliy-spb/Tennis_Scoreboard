@@ -135,10 +135,11 @@ public class MatchScoreServlet extends HttpServlet {
     }
 
     private void saveMathResult(TennisMatch tennisMatch) {
-        Match match = new Match();
-        match.setFirstPlayer(tennisMatch.getFirstPlayer());
-        match.setSecondPlayer(tennisMatch.getSecondPlayer());
-        match.setWinner(tennisMatch.getWinner());
+        Match match = new Match(
+                tennisMatch.getFirstPlayer(),
+                tennisMatch.getSecondPlayer(),
+                tennisMatch.getWinner()
+        );
         matchRepository.save(match);
     }
 }

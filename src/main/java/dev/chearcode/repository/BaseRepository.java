@@ -1,7 +1,6 @@
 package dev.chearcode.repository;
 
 import dev.chearcode.config.HibernateManager;
-import dev.chearcode.entity.BaseEntity;
 
 import java.util.List;
 
