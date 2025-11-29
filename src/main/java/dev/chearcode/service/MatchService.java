@@ -39,9 +39,7 @@ public class MatchService {
 
     private Player createPlayer(String name) {
         Player player = new Player(name);
-        Long id = playerRepository.save(player);
-        player.setId(id);
-        return player;
+        return playerRepository.save(player);
     }
 
     public List<Match> getMatches(String filter, int limit, int offset) {

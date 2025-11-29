@@ -5,7 +5,7 @@ import dev.chearcode.entity.BaseEntity;
 
 import java.util.List;
 
-public abstract class BaseRepository<E extends BaseEntity> implements EntityRepository<E> {
+public abstract class BaseRepository<E> implements EntityRepository<E> {
     private final String findAllHql;
     private final Class<E> eClass;
 
@@ -24,9 +24,9 @@ public abstract class BaseRepository<E extends BaseEntity> implements EntityRepo
     }
 
     @Override
-    public Long save(E entity) {
+    public E save(E entity) {
         HibernateManager.getSession()
                 .persist(entity);
-        return entity.getId();
+        return entity;
     }
 }

@@ -43,9 +43,7 @@ public class TestDataInitializer {
 
     private Player createPlayer(String name) {
         Player player = new Player(name);
-        Long id = playerRepository.save(player);
-        player.setId(id);
-        return player;
+        return playerRepository.save(player);
     }
 
     private void createMatches(int matchCount, NameSet nameSet, Map<String, Player> playerMap) {
