@@ -5,6 +5,9 @@ import dev.chearcode.repository.MatchRepository;
 import dev.chearcode.repository.MatchRepositoryImpl;
 import dev.chearcode.service.MatchService;
 import dev.chearcode.service.OngoingMatchesService;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
+import jakarta.validation.ValidatorFactory;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -48,6 +51,11 @@ public final class ApplicationContext {
 
         MatchService matchService = new MatchService(matchRepository, ongoingMatchesService);
         registerBean(MatchService.class, matchService);
+
+        try (ValidatorFactory validatorFactory = Validation.buildDefaultValidatorFactory()) {
+            Validator validator = validatorFactory.getValidator();
+            registerBean(Validator.class, validator);
+        }
     }
 
     private static class Holder {
