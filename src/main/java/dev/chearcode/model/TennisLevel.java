@@ -1,13 +1,11 @@
 package dev.chearcode.model;
 
-import dev.chearcode.entity.Player;
-
 public interface TennisLevel {
-    void pointWonBy(Player player);
+    void pointWonBy(TennisPlayer player);
 
     boolean isFinished();
 
-    Player getWinner();
+    TennisPlayer getWinner();
 
-    String getScoreValue(Player player);
+    String getScoreValue(TennisPlayer player);
 }

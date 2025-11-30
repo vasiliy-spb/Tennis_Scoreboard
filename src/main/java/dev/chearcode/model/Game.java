@@ -1,11 +1,9 @@
 package dev.chearcode.model;
 
-import dev.chearcode.entity.Player;
-
 public class Game extends BaseLevel<Game.Point> {
     private boolean finished = false;
 
-    public Game(Player firstPlayer, Player secondPlayer) {
+    public Game(TennisPlayer firstPlayer, TennisPlayer secondPlayer) {
         super(firstPlayer, secondPlayer);
     }
 
@@ -13,8 +11,8 @@ public class Game extends BaseLevel<Game.Point> {
         return Point.LOVE;
     }
 
-    protected void addPoint(Player player) {
-        Player opponent = getOpponent(player);
+    protected void addPoint(TennisPlayer player) {
+        TennisPlayer opponent = getOpponent(player);
         Point playersPoint = scores.get(player);
         Point opponentsPoint = scores.get(opponent);
 
@@ -40,18 +38,18 @@ public class Game extends BaseLevel<Game.Point> {
     }
 
     @Override
-    protected Player getWinnerByScore() {
+    protected TennisPlayer getWinnerByScore() {
         return scores.get(firstPlayer).ordinal() > scores.get(secondPlayer).ordinal() ?
                 firstPlayer : secondPlayer;
     }
 
-    private Player getOpponent(Player player) {
+    private TennisPlayer getOpponent(TennisPlayer player) {
         return player.equals(firstPlayer) ?
                 secondPlayer : firstPlayer;
     }
 
     @Override
-    public String getScoreValue(Player player) {
+    public String getScoreValue(TennisPlayer player) {
         if (finished && player.equals(getWinner())) {
             return "GAME";
         }

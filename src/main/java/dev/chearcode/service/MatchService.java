@@ -4,6 +4,7 @@ import dev.chearcode.dto.CreateMatchRequestDto;
 import dev.chearcode.entity.Match;
 import dev.chearcode.entity.Player;
 import dev.chearcode.model.TennisMatch;
+import dev.chearcode.model.TennisPlayer;
 import dev.chearcode.repository.MatchRepository;
 
 import java.util.List;
@@ -20,8 +21,8 @@ public class MatchService {
     }
 
     public UUID add(CreateMatchRequestDto requestDto) {
-        Player firstPlayer = new Player(requestDto.firstPlayerName());
-        Player secondPlayer = new Player(requestDto.secondPlayerName());
+        TennisPlayer firstPlayer = new TennisPlayer(requestDto.firstPlayerName());
+        TennisPlayer secondPlayer = new TennisPlayer(requestDto.secondPlayerName());
 
         TennisMatch tennisMatch = new TennisMatch(firstPlayer, secondPlayer);
         UUID matchId = UUID.randomUUID();

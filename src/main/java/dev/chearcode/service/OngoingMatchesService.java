@@ -2,6 +2,7 @@ package dev.chearcode.service;
 
 import dev.chearcode.entity.Player;
 import dev.chearcode.model.TennisMatch;
+import dev.chearcode.model.TennisPlayer;
 
 import java.util.Map;
 import java.util.UUID;
@@ -18,7 +19,7 @@ public class OngoingMatchesService {
         matches.put(matchId, match);
     }
 
-    public void pointWonBy(UUID matchId, Player player) {
+    public void pointWonBy(UUID matchId, TennisPlayer player) {
         matches.computeIfPresent(matchId, (id, match) ->
         {
             match.pointWonBy(player);

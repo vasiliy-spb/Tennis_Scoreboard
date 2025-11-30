@@ -1,7 +1,7 @@
 package model;
 
-import dev.chearcode.entity.Player;
 import dev.chearcode.model.TennisLevel;
+import dev.chearcode.model.TennisPlayer;
 import dev.chearcode.model.TieBreak;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TieBreakTests {
-    private Player player1;
-    private Player player2;
+    private TennisPlayer player1;
+    private TennisPlayer player2;
     private TennisLevel game;
 
     @BeforeEach
     protected void init() {
-        player1 = new Player("Player_1");
-        player2 = new Player("Player_2");
+        player1 = new TennisPlayer("Player_1");
+        player2 = new TennisPlayer("Player_2");
         game = new TieBreak(player1, player2);
     }
 
@@ -109,7 +109,7 @@ public class TieBreakTests {
     }
 
 
-    private void addPoints(Player player, int count) {
+    private void addPoints(TennisPlayer player, int count) {
         while (count-- > 0) {
             game.pointWonBy(player);
         }

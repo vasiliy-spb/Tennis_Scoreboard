@@ -1,10 +1,6 @@
 package model;
 
-import dev.chearcode.entity.Player;
-import dev.chearcode.model.TennisLevel;
-import dev.chearcode.model.TennisMatch;
-import dev.chearcode.model.TennisSet;
-import dev.chearcode.model.TieBreak;
+import dev.chearcode.model.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -13,14 +9,14 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TennisMatchTests {
-    private Player player1;
-    private Player player2;
+    private TennisPlayer player1;
+    private TennisPlayer player2;
     private TennisMatch match;
 
     @BeforeEach
     protected void init() {
-        player1 = new Player("Player_1");
-        player2 = new Player("Player_2");
+        player1 = new TennisPlayer("Player_1");
+        player2 = new TennisPlayer("Player_2");
         match = new TennisMatch(player1, player2);
     }
 
@@ -163,25 +159,25 @@ public class TennisMatchTests {
         assertEquals(player1, match.getWinner());
     }
 
-    private void winStraightGame(TennisMatch match, Player player) {
+    private void winStraightGame(TennisMatch match, TennisPlayer player) {
         for (int i = 0; i < 4; i++) {
             match.pointWonBy(player);
         }
     }
 
-    private void winGamesSimple(TennisMatch match, Player player, int count) {
+    private void winGamesSimple(TennisMatch match, TennisPlayer player, int count) {
         while (count-- > 0) {
             winStraightGame(match, player);
         }
     }
 
-    private void wonSets(Player player, int count) {
+    private void wonSets(TennisPlayer player, int count) {
         while (count-- > 0) {
             wonCurrentSet(player);
         }
     }
 
-    private void wonCurrentSet(Player player) {
+    private void wonCurrentSet(TennisPlayer player) {
         List<TennisLevel> tennisSets = match.getLevels();
         TennisLevel tennisSet = tennisSets.get(tennisSets.size() - 1);
         while (!tennisSet.isFinished()) {

@@ -1,21 +1,19 @@
 package dev.chearcode.model;
 
-import dev.chearcode.entity.Player;
-
 import java.util.List;
 import java.util.Stack;
 
 public abstract class HighTennisLevel extends NumericPointLevel {
     protected Stack<TennisLevel> levels;
 
-    protected HighTennisLevel(Player firstPlayer, Player secondPlayer, int minScoreToWin) {
+    protected HighTennisLevel(TennisPlayer firstPlayer, TennisPlayer secondPlayer, int minScoreToWin) {
         super(firstPlayer, secondPlayer, minScoreToWin);
         this.levels = new Stack<>();
         levels.add(createInitialLevel());
     }
 
     @Override
-    protected void addPoint(Player player) {
+    protected void addPoint(TennisPlayer player) {
         TennisLevel current = levels.peek();
         current.pointWonBy(player);
 

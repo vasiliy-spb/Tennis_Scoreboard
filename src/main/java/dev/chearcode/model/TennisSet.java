@@ -1,13 +1,11 @@
 package dev.chearcode.model;
 
-import dev.chearcode.entity.Player;
-
 public class TennisSet extends HighTennisLevel {
     private static final int MIN_SCORE_TO_WIN = 6;
     private static final int MIN_DIFF_TO_WIN = 2;
     private static final int ABS_SCORE_TO_WIN = 7;
 
-    public TennisSet(Player firstPlayer, Player secondPlayer) {
+    public TennisSet(TennisPlayer firstPlayer, TennisPlayer secondPlayer) {
         super(firstPlayer, secondPlayer, MIN_SCORE_TO_WIN);
     }
 

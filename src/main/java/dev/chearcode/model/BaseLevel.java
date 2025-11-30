@@ -1,22 +1,20 @@
 package dev.chearcode.model;
 
-import dev.chearcode.entity.Player;
-
 import java.util.HashMap;
 import java.util.Map;
 
 public abstract class BaseLevel<T> implements TennisLevel {
-    protected final Player firstPlayer;
-    protected final Player secondPlayer;
-    protected final Map<Player, T> scores;
+    protected final TennisPlayer firstPlayer;
+    protected final TennisPlayer secondPlayer;
+    protected final Map<TennisPlayer, T> scores;
 
-    public BaseLevel(Player firstPlayer, Player secondPlayer) {
+    public BaseLevel(TennisPlayer firstPlayer, TennisPlayer secondPlayer) {
         this.firstPlayer = firstPlayer;
         this.secondPlayer = secondPlayer;
         this.scores = initScores();
     }
 
-    private Map<Player, T> initScores() {
+    private Map<TennisPlayer, T> initScores() {
         return new HashMap<>(Map.of(
                 firstPlayer, getInitScore(),
                 secondPlayer, getInitScore())
@@ -24,7 +22,7 @@ public abstract class BaseLevel<T> implements TennisLevel {
     }
 
     @Override
-    public void pointWonBy(Player player) {
+    public void pointWonBy(TennisPlayer player) {
         checkState();
 
         addPoint(player);
@@ -42,18 +40,18 @@ public abstract class BaseLevel<T> implements TennisLevel {
     }
 
     @Override
-    public Player getWinner() {
+    public TennisPlayer getWinner() {
         if (!isFinished()) {
             throw new IllegalStateException("There is no winner yet.");
         }
         return getWinnerByScore();
     }
 
-    public Player getFirstPlayer() {
+    public TennisPlayer getFirstPlayer() {
         return firstPlayer;
     }
 
-    public Player getSecondPlayer() {
+    public TennisPlayer getSecondPlayer() {
         return secondPlayer;
     }
 
@@ -61,7 +59,7 @@ public abstract class BaseLevel<T> implements TennisLevel {
 
     protected abstract boolean finishCondition();
 
-    protected abstract void addPoint(Player player);
+    protected abstract void addPoint(TennisPlayer player);
 
-    protected abstract Player getWinnerByScore();
+    protected abstract TennisPlayer getWinnerByScore();
 }

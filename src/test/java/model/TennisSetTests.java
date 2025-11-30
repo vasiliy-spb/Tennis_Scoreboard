@@ -1,7 +1,7 @@
 package model;
 
-import dev.chearcode.entity.Player;
 import dev.chearcode.model.TennisLevel;
+import dev.chearcode.model.TennisPlayer;
 import dev.chearcode.model.TennisSet;
 import dev.chearcode.model.TieBreak;
 import org.junit.jupiter.api.BeforeEach;
@@ -12,14 +12,14 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TennisSetTests {
-    private Player player1;
-    private Player player2;
+    private TennisPlayer player1;
+    private TennisPlayer player2;
     private TennisSet tennisSet;
 
     @BeforeEach
     protected void init() {
-        player1 = new Player("Player_1");
-        player2 = new Player("Player_2");
+        player1 = new TennisPlayer("Player_1");
+        player2 = new TennisPlayer("Player_2");
         tennisSet = new TennisSet(player1, player2);
     }
 
@@ -170,7 +170,7 @@ public class TennisSetTests {
         assertThrows(IllegalStateException.class, () -> tennisSet.getWinner());
     }
 
-    private void wonCurrentGame(Player player) {
+    private void wonCurrentGame(TennisPlayer player) {
         List<TennisLevel> games = tennisSet.getLevels();
         TennisLevel game = games.get(games.size() - 1);
         while (!game.isFinished()) {
@@ -178,13 +178,13 @@ public class TennisSetTests {
         }
     }
 
-    private void addPoints(Player player, int count) {
+    private void addPoints(TennisPlayer player, int count) {
         while (count-- > 0) {
             tennisSet.pointWonBy(player);
         }
     }
 
-    private void wonGames(Player player, int count) {
+    private void wonGames(TennisPlayer player, int count) {
         while (count-- > 0) {
             wonCurrentGame(player);
         }

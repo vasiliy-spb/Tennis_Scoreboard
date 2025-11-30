@@ -4,6 +4,7 @@ import dev.chearcode.entity.Match;
 import dev.chearcode.entity.Player;
 import dev.chearcode.exception.EntityNotFoundException;
 import dev.chearcode.model.TennisMatch;
+import dev.chearcode.model.TennisPlayer;
 import dev.chearcode.repository.MatchRepository;
 import dev.chearcode.service.OngoingMatchesService;
 import dev.chearcode.validation.UuidValidator;
@@ -54,8 +55,8 @@ public class MatchScoreServlet extends BaseServlet {
     }
 
     private void putMatchAttributes(HttpServletRequest req, UUID uuid, TennisMatch match) {
-        Player first = match.getFirstPlayer();
-        Player second = match.getSecondPlayer();
+        TennisPlayer first = match.getFirstPlayer();
+        TennisPlayer second = match.getSecondPlayer();
 
         req.setAttribute("uuid", uuid);
         req.setAttribute("match", match);
@@ -86,7 +87,7 @@ public class MatchScoreServlet extends BaseServlet {
 
         TennisMatch tennisMatch = getOngoingMatch(matchId);
 
-        Player player = definePointWinner(tennisMatch, playerName);
+        TennisPlayer player = definePointWinner(tennisMatch, playerName);
 
         processWinningPoint(player, tennisMatch, matchId);
 
@@ -95,7 +96,7 @@ public class MatchScoreServlet extends BaseServlet {
         forwardTo(PAGE_NAME, req, resp);
     }
 
-    private void processWinningPoint(Player player, TennisMatch tennisMatch, UUID matchId) {
+    private void processWinningPoint(TennisPlayer player, TennisMatch tennisMatch, UUID matchId) {
         ongoingMatchesService.pointWonBy(matchId, player);
 
         if (tennisMatch.isFinished()) {
@@ -104,12 +105,12 @@ public class MatchScoreServlet extends BaseServlet {
         }
     }
 
-    private Player definePointWinner(TennisMatch tennisMatch, String winnerName) {
-        Player firstPlayer = tennisMatch.getFirstPlayer();
+    private TennisPlayer definePointWinner(TennisMatch tennisMatch, String winnerName) {
+        TennisPlayer firstPlayer = tennisMatch.getFirstPlayer();
         if (firstPlayer.getName().equalsIgnoreCase(winnerName)) {
             return firstPlayer;
         }
-        Player secondPlayer = tennisMatch.getSecondPlayer();
+        TennisPlayer secondPlayer = tennisMatch.getSecondPlayer();
         if (secondPlayer.getName().equalsIgnoreCase(winnerName)) {
             return secondPlayer;
         }
@@ -117,10 +118,13 @@ public class MatchScoreServlet extends BaseServlet {
     }
 
     private void saveMathResult(TennisMatch tennisMatch) {
+        Player firstPlayer = new Player(tennisMatch.getFirstPlayer().getName());
+        Player secondPlayer = new Player(tennisMatch.getSecondPlayer().getName());
+        Player winner = new Player(tennisMatch.getWinner().getName());
         Match match = new Match(
-                tennisMatch.getFirstPlayer(),
-                tennisMatch.getSecondPlayer(),
-                tennisMatch.getWinner()
+                firstPlayer,
+                secondPlayer,
+                winner
         );
         matchRepository.save(match);
     }
