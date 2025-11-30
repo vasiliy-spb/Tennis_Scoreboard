@@ -15,7 +15,7 @@ public class Player {
     @Column(updatable = false)
     private Long id;
 
-    @Column(nullable = false, length = MAX_NAME_LENGTH, updatable = false)
+    @Column(nullable = false, length = MAX_NAME_LENGTH)
     private String name;
 
     protected Player() {

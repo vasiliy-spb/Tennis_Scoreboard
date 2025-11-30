@@ -43,5 +43,7 @@ gradle/
 ### Mac OS ###
 .DS_Store
 
+.idea/
+.idea/dbnavigator.xml
 hibernate.properties
 notes.md

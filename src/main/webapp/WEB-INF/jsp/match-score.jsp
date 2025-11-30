@@ -66,11 +66,11 @@
                             <c:when test="${!isFinished}">
                                 <form action="${pageContext.request.contextPath}/match-score" method="post">
                                     <input type="hidden" name="uuid" value="${uuid}">
-                                    <input type="hidden" name="playerId" value="${firstPlayer.id}">
+                                    <input type="hidden" name="playerName" value="${firstPlayer.name}">
                                     <button type="submit" class="score-btn">Point</button>
                                 </form>
                             </c:when>
-                            <c:when test="${winnerId == firstPlayer.id}">
+                            <c:when test="${winnerName.equals(firstPlayer.name)}">
                                 <span class="winner-text">Winner</span>
                             </c:when>
                             <c:otherwise>
@@ -94,11 +94,11 @@
                             <c:when test="${!isFinished}">
                                 <form action="${pageContext.request.contextPath}/match-score" method="post">
                                     <input type="hidden" name="uuid" value="${uuid}">
-                                    <input type="hidden" name="playerId" value="${secondPlayer.id}">
+                                    <input type="hidden" name="playerName" value="${secondPlayer.name}">
                                     <button type="submit" class="score-btn">Point</button>
                                 </form>
                             </c:when>
-                            <c:when test="${winnerId == secondPlayer.id}">
+                            <c:when test="${winnerName.equals(secondPlayer.name)}">
                                 <span class="winner-text">Winner</span>
                             </c:when>
                             <c:otherwise>

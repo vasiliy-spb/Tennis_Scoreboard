@@ -3,7 +3,6 @@ package dev.chearcode.util;
 import dev.chearcode.entity.Match;
 import dev.chearcode.entity.Player;
 import dev.chearcode.repository.MatchRepository;
-import dev.chearcode.repository.PlayerRepository;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -12,11 +11,9 @@ import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class TestDataInitializer {
-    private final PlayerRepository playerRepository;
     private final MatchRepository matchRepository;
 
-    public TestDataInitializer(PlayerRepository playerRepository, MatchRepository matchRepository) {
-        this.playerRepository = playerRepository;
+    public TestDataInitializer(MatchRepository matchRepository) {
         this.matchRepository = matchRepository;
     }
 
@@ -29,21 +26,10 @@ public class TestDataInitializer {
     private Map<String, Player> createPlayers(NameSet nameSet) {
         Map<String, Player> playerMap = new HashMap<>();
         for (String name : nameSet.names()) {
-            Player player = getPlayer(name);
+            Player player = new Player(name);
             playerMap.putIfAbsent(name, player);
         }
         return playerMap;
-    }
-
-    private Player getPlayer(String name) {
-        String clearName = name.trim();
-        return playerRepository.findByName(clearName)
-                .orElseGet(() -> createPlayer(clearName));
-    }
-
-    private Player createPlayer(String name) {
-        Player player = new Player(name);
-        return playerRepository.save(player);
     }
 
     private void createMatches(int matchCount, NameSet nameSet, Map<String, Player> playerMap) {

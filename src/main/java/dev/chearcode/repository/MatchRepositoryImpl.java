@@ -2,10 +2,11 @@ package dev.chearcode.repository;
 
 import dev.chearcode.config.HibernateManager;
 import dev.chearcode.entity.Match;
+import dev.chearcode.entity.Player;
 
 import java.util.List;
 
-public class MatchRepositoryImpl extends BaseRepository<Match> implements MatchRepository {
+public class MatchRepositoryImpl implements MatchRepository {
     private static final String FIND_ALL_HQL = """
             SELECT DISTINCT m
             FROM Match m
@@ -27,10 +28,14 @@ public class MatchRepositoryImpl extends BaseRepository<Match> implements MatchR
             """;
     private static final String FIND_ALL_BY_PLAYER_HQL = FIND_ALL_HQL + FILTER_BY_NAME_HQL + ORDER_HQL;
     private static final String COUNT_ALL_BY_PLAYER_HQL = COUNT_ALL_HQL + FILTER_BY_NAME_HQL;
-
-    public MatchRepositoryImpl() {
-        super(FIND_ALL_HQL + ORDER_HQL, Match.class);
-    }
+    private static final String INSERT_MATCH_HQL = """
+            INSERT INTO matches (first_player_id, second_player_id, winner_id)
+            VALUES (
+                (SELECT ID FROM FINAL TABLE (MERGE INTO players (name) KEY (name) VALUES (:firstPlayerName))),
+                (SELECT ID FROM FINAL TABLE (MERGE INTO players (name) KEY (name) VALUES (:secondPlayerName))),
+                (SELECT ID FROM FINAL TABLE (MERGE INTO players (name) KEY (name) VALUES (:winnerName)))
+            );
+            """;
 
     @Override
     public List<Match> findAllByPlayer(String name, int limit, int offset) {
@@ -38,6 +43,15 @@ public class MatchRepositoryImpl extends BaseRepository<Match> implements MatchR
         return HibernateManager.getSession()
                 .createQuery(FIND_ALL_BY_PLAYER_HQL, Match.class)
                 .setParameter("name", nameArgument)
+                .setMaxResults(limit)
+                .setFirstResult(offset)
+                .getResultList();
+    }
+
+    @Override
+    public List<Match> findAll(int limit, int offset) {
+        return HibernateManager.getSession()
+                .createQuery(FIND_ALL_HQL + ORDER_HQL, Match.class)
                 .setMaxResults(limit)
                 .setFirstResult(offset)
                 .getResultList();
@@ -63,5 +77,19 @@ public class MatchRepositoryImpl extends BaseRepository<Match> implements MatchR
         return input.replace("\\", "\\\\")
                 .replace("%", "\\%")
                 .replace("_", "\\_");
+    }
+
+    @Override
+    public void save(Match match) {
+        Player firstPlayer = match.getFirstPlayer();
+        Player secondPlayer = match.getSecondPlayer();
+        Player winner = match.getWinner();
+
+        HibernateManager.getSession()
+                .createNativeQuery(INSERT_MATCH_HQL, Integer.class)
+                .setParameter("firstPlayerName", firstPlayer.getName())
+                .setParameter("secondPlayerName", secondPlayer.getName())
+                .setParameter("winnerName", winner.getName())
+                .executeUpdate();
     }
 }

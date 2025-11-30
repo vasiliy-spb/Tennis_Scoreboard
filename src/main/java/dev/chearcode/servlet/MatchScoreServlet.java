@@ -4,7 +4,6 @@ import dev.chearcode.config.ContextAttribute;
 import dev.chearcode.entity.Match;
 import dev.chearcode.entity.Player;
 import dev.chearcode.exception.EntityNotFoundException;
-import dev.chearcode.exception.ValidationException;
 import dev.chearcode.model.TennisMatch;
 import dev.chearcode.repository.MatchRepository;
 import dev.chearcode.service.OngoingMatchesService;
@@ -18,8 +17,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
-import java.util.Map;
-import java.util.Optional;
 import java.util.UUID;
 
 @WebServlet("/match-score")
@@ -82,7 +79,6 @@ public class MatchScoreServlet extends HttpServlet {
         req.setAttribute("isFinished", match.isFinished());
 
         if (match.isFinished()) {
-            req.setAttribute("winnerId", match.getWinner().getId());
             req.setAttribute("winnerName", match.getWinner().getName());
         }
     }
@@ -95,25 +91,18 @@ public class MatchScoreServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         UUID matchId = getUuidParam("uuid", req);
-        Long playerId = getLongParam("playerId", req);
+        String playerName = req.getParameter("playerName");
+
 
         TennisMatch tennisMatch = getOngoingMatch(matchId);
 
-        Player player = definePointWinner(tennisMatch, playerId);
+        Player player = definePointWinner(tennisMatch, playerName);
 
         processWinningPoint(player, tennisMatch, matchId);
 
         putMatchAttributes(req, matchId, tennisMatch);
 
         refreshPage(req, resp);
-    }
-
-    private long getLongParam(String param, HttpServletRequest req) {
-        try {
-            return Long.parseLong(req.getParameter(param));
-        } catch (NumberFormatException e) {
-            throw new ValidationException("Incorrect user id");
-        }
     }
 
     private void processWinningPoint(Player player, TennisMatch tennisMatch, UUID matchId) {
@@ -125,13 +114,16 @@ public class MatchScoreServlet extends HttpServlet {
         }
     }
 
-    private Player definePointWinner(TennisMatch tennisMatch, Long playerId) {
-        Map<Long, Player> players = Map.of(
-                tennisMatch.getFirstPlayer().getId(), tennisMatch.getFirstPlayer(),
-                tennisMatch.getSecondPlayer().getId(), tennisMatch.getSecondPlayer()
-        );
-        return Optional.ofNullable(players.get(playerId))
-                .orElseThrow(() -> new EntityNotFoundException("Player not found in this match"));
+    private Player definePointWinner(TennisMatch tennisMatch, String winnerName) {
+        Player firstPlayer = tennisMatch.getFirstPlayer();
+        if (firstPlayer.getName().equalsIgnoreCase(winnerName)) {
+            return firstPlayer;
+        }
+        Player secondPlayer = tennisMatch.getSecondPlayer();
+        if (secondPlayer.getName().equalsIgnoreCase(winnerName)) {
+            return secondPlayer;
+        }
+        throw new EntityNotFoundException("Player not found in this match: " + winnerName);
     }
 
     private void saveMathResult(TennisMatch tennisMatch) {
