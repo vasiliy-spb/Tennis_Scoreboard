@@ -3,18 +3,19 @@ package dev.chearcode.servlet;
 import dev.chearcode.config.ContextAttribute;
 import dev.chearcode.repository.MatchRepository;
 import dev.chearcode.util.TestDataInitializer;
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
+import java.util.Map;
 
 @WebServlet("/init-data")
-public class DataInitializationServlet extends HttpServlet {
+public class DataInitializationServlet extends BaseServlet {
+    private static final String PAGE_NAME = "init-data";
+    private static final String REDIRECT_SUB_PATH = "matches";
     private MatchRepository matchRepository;
 
     @Override
@@ -25,8 +26,7 @@ public class DataInitializationServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        RequestDispatcher requestDispatcher = req.getRequestDispatcher("/WEB-INF/jsp/init-data.jsp");
-        requestDispatcher.forward(req, resp);
+        forwardTo(PAGE_NAME, req, resp);
     }
 
     @Override
@@ -38,6 +38,6 @@ public class DataInitializationServlet extends HttpServlet {
         TestDataInitializer initializer = new TestDataInitializer(matchRepository);
         initializer.initialize(matchCount, nameSet);
 
-        resp.sendRedirect(req.getContextPath() + "/matches");
+        redirectTo(REDIRECT_SUB_PATH, Map.of(), req, resp);
     }
 }

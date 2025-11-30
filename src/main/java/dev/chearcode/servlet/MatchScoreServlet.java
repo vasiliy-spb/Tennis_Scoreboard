@@ -8,11 +8,9 @@ import dev.chearcode.model.TennisMatch;
 import dev.chearcode.repository.MatchRepository;
 import dev.chearcode.service.OngoingMatchesService;
 import dev.chearcode.validation.UuidValidator;
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -20,7 +18,8 @@ import java.io.IOException;
 import java.util.UUID;
 
 @WebServlet("/match-score")
-public class MatchScoreServlet extends HttpServlet {
+public class MatchScoreServlet extends BaseServlet {
+    private static final String PAGE_NAME = "match-score";
     private OngoingMatchesService ongoingMatchesService;
     private MatchRepository matchRepository;
 
@@ -40,7 +39,7 @@ public class MatchScoreServlet extends HttpServlet {
 
         putMatchAttributes(req, uuid, tennisMatch);
 
-        refreshPage(req, resp);
+        forwardTo(PAGE_NAME, req, resp);
     }
 
     private UUID getUuidParam(String uuid, HttpServletRequest req) {
@@ -83,11 +82,6 @@ public class MatchScoreServlet extends HttpServlet {
         }
     }
 
-    private void refreshPage(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        RequestDispatcher requestDispatcher = req.getRequestDispatcher("/WEB-INF/jsp/match-score.jsp");
-        requestDispatcher.forward(req, resp);
-    }
-
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         UUID matchId = getUuidParam("uuid", req);
@@ -102,7 +96,7 @@ public class MatchScoreServlet extends HttpServlet {
 
         putMatchAttributes(req, matchId, tennisMatch);
 
-        refreshPage(req, resp);
+        forwardTo(PAGE_NAME, req, resp);
     }
 
     private void processWinningPoint(Player player, TennisMatch tennisMatch, UUID matchId) {

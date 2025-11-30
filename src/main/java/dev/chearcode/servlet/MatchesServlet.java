@@ -1,14 +1,12 @@
 package dev.chearcode.servlet;
 
-import dev.chearcode.util.PaginationHelper;
 import dev.chearcode.config.ContextAttribute;
 import dev.chearcode.entity.Match;
 import dev.chearcode.service.MatchService;
-import jakarta.servlet.RequestDispatcher;
+import dev.chearcode.util.PaginationHelper;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -16,7 +14,8 @@ import java.io.IOException;
 import java.util.List;
 
 @WebServlet("/matches")
-public class MatchesServlet extends HttpServlet {
+public class MatchesServlet extends BaseServlet {
+    private static final String PAGE_NAME = "matches";
     private static final int MATCHES_PER_PAGE = 20;
     private MatchService matchService;
 
@@ -42,8 +41,7 @@ public class MatchesServlet extends HttpServlet {
 
         putAttributes(req, filter, matches, pagination);
 
-        RequestDispatcher requestDispatcher = req.getRequestDispatcher("/WEB-INF/jsp/matches.jsp");
-        requestDispatcher.forward(req, resp);
+        forwardTo(PAGE_NAME, req, resp);
     }
 
     private String clearInput(String input) {

@@ -4,11 +4,9 @@ import dev.chearcode.config.ContextAttribute;
 import dev.chearcode.dto.CreateMatchRequestDto;
 import dev.chearcode.exception.ValidationException;
 import dev.chearcode.service.MatchService;
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.ConstraintViolation;
@@ -17,11 +15,14 @@ import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
 
 import java.io.IOException;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
 @WebServlet("/new-match")
-public class NewMatchServlet extends HttpServlet {
+public class NewMatchServlet extends BaseServlet {
+    private static final String PAGE_NAME = "new-match";
+    private static final String REDIRECT_SUB_PATH = "match-score";
     private MatchService matchService;
     private Validator validator;
 
@@ -36,8 +37,7 @@ public class NewMatchServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        RequestDispatcher dispatcher = req.getRequestDispatcher("/WEB-INF/jsp/new-match.jsp");
-        dispatcher.forward(req, resp);
+        forwardTo(PAGE_NAME, req, resp);
     }
 
     @Override
@@ -57,7 +57,7 @@ public class NewMatchServlet extends HttpServlet {
 
         UUID matchId = matchService.add(requestDto);
 
-        resp.sendRedirect(req.getContextPath() + "/match-score?uuid=" + matchId);
+        redirectTo(REDIRECT_SUB_PATH, Map.of("uuid", matchId), req, resp);
     }
 
     private void setAttribute(String attribute, String value, HttpServletRequest req) {
