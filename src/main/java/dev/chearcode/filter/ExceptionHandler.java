@@ -20,7 +20,7 @@ public class ExceptionHandler extends HttpFilter {
         try {
             super.doFilter(req, res, chain);
         } catch (Exception e) {
-//            e.printStackTrace();
+            e.printStackTrace();
             handleException(e, req, res);
         }
     }

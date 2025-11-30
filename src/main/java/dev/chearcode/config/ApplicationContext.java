@@ -4,7 +4,7 @@ import dev.chearcode.exception.BeanNotFoundException;
 import dev.chearcode.repository.MatchRepository;
 import dev.chearcode.repository.MatchRepositoryImpl;
 import dev.chearcode.service.MatchService;
-import dev.chearcode.service.OngoingMatchesService;
+import dev.chearcode.service.OngoingMatchesStorage;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
@@ -46,10 +46,10 @@ public final class ApplicationContext {
         MatchRepository matchRepository = new MatchRepositoryImpl();
         registerBean(MatchRepository.class, matchRepository);
 
-        OngoingMatchesService ongoingMatchesService = new OngoingMatchesService();
-        registerBean(OngoingMatchesService.class, ongoingMatchesService);
+        OngoingMatchesStorage ongoingMatchesStorage = new OngoingMatchesStorage();
+        registerBean(OngoingMatchesStorage.class, ongoingMatchesStorage);
 
-        MatchService matchService = new MatchService(matchRepository, ongoingMatchesService);
+        MatchService matchService = new MatchService(matchRepository, ongoingMatchesStorage);
         registerBean(MatchService.class, matchService);
 
         try (ValidatorFactory validatorFactory = Validation.buildDefaultValidatorFactory()) {

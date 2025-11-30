@@ -1,15 +1,13 @@
 package dev.chearcode.servlet;
 
-import dev.chearcode.entity.Match;
+import dev.chearcode.dto.MatchesDto;
 import dev.chearcode.service.MatchService;
-import dev.chearcode.util.PaginationHelper;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
-import java.util.List;
 
 @WebServlet("/matches")
 public class MatchesServlet extends BaseServlet {
@@ -24,37 +22,17 @@ public class MatchesServlet extends BaseServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        String filter = clearInput(req.getParameter("filter_by_player_name"));
+        String filter = sanitizeInput(req.getParameter("filter_by_player_name"));
         String pageParam = req.getParameter("page");
 
-        PaginationHelper.Pagination pagination =
-                PaginationHelper.calculatePagination(
-                        pageParam,
-                        () -> matchService.getTotalMatches(filter),
-                        MATCHES_PER_PAGE
-                );
+        MatchesDto matchesDto = matchService.getMatches(filter, MATCHES_PER_PAGE, pageParam);
 
-        List<Match> matches = matchService.getMatches(filter, pagination.limit(), pagination.offset());
-
-        putAttributes(req, filter, matches, pagination);
+        req.setAttribute("matches", matchesDto);
 
         forwardTo(PAGE_NAME, req, resp);
     }
 
-    private String clearInput(String input) {
+    private String sanitizeInput(String input) {
         return input == null ? "" : input.trim();
-    }
-
-    private void putAttributes(HttpServletRequest req,
-                               String filter,
-                               List<Match> matches,
-                               PaginationHelper.Pagination pagination
-    ) {
-        req.setAttribute("filter", filter);
-        req.setAttribute("matches", matches);
-        req.setAttribute("currentPage", pagination.currentPage());
-        req.setAttribute("totalPages", pagination.totalPages());
-        req.setAttribute("hasPrev", pagination.hasPrevious());
-        req.setAttribute("hasNext", pagination.hasNext());
     }
 }

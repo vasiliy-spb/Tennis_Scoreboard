@@ -21,6 +21,9 @@ dependencies {
     implementation("com.h2database:h2:2.3.232")
     implementation("com.zaxxer:HikariCP:7.0.2")
 
+    implementation("org.mapstruct:mapstruct:1.6.3")
+    annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
+
     runtimeOnly("org.slf4j:slf4j-simple:2.0.7")
 
     testImplementation(platform("org.junit:junit-bom:5.9.1"))

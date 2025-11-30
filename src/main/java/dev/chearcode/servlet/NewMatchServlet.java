@@ -38,17 +38,14 @@ public class NewMatchServlet extends BaseServlet {
         String firstPlayerName = req.getParameter("firstPlayerName");
         String secondPlayerName = req.getParameter("secondPlayerName");
 
-        setAttribute("firstPlayerName", firstPlayerName, req);
-        setAttribute("secondPlayerName", secondPlayerName, req);
-
-        CreateMatchRequestDto requestDto = new CreateMatchRequestDto(
-                firstPlayerName,
-                secondPlayerName
-        );
+        CreateMatchRequestDto requestDto = new CreateMatchRequestDto(firstPlayerName, secondPlayerName);
 
         validate(requestDto);
 
-        UUID matchId = matchService.add(requestDto);
+        UUID matchId = matchService.createMatch(requestDto);
+
+        setAttribute("firstPlayerName", firstPlayerName, req);
+        setAttribute("secondPlayerName", secondPlayerName, req);
 
         redirectTo(REDIRECT_SUB_PATH, Map.of("uuid", matchId), req, resp);
     }

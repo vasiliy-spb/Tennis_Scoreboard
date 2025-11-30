@@ -45,7 +45,7 @@
             <form method="get" action="${pageContext.request.contextPath}/matches" class="filter-form">
                 <div class="filter-group">
                     <input class="input-filter" type="text" name="filter_by_player_name"
-                           placeholder="Filter by name" value="<c:out value='${filter}'/>"/>
+                           placeholder="Filter by name" value="<c:out value='${matches.filter()}'/>"/>
                     <div class="button-group">
                         <button class="btn-filter" type="submit">Filter</button>
                         <a href="${pageContext.request.contextPath}/matches" class="btn-filter reset-btn">Reset</a>
@@ -63,20 +63,20 @@
             </tr>
             </thead>
             <tbody>
-            <c:forEach var="m" items="${matches}">
+            <c:forEach var="m" items="${matches.matches()}">
                 <tr>
                     <td>
-                        <c:out value='${m.firstPlayer.name}'/>
+                        <c:out value='${m.firstPlayerName()}'/>
                     </td>
                     <td>
-                        <c:out value='${m.secondPlayer.name}'/>
+                        <c:out value='${m.secondPlayerName()}'/>
                     </td>
                     <td>
-                        <c:out value='${m.winner.name}'/>
+                        <c:out value='${m.winnerName()}'/>
                     </td>
                 </tr>
             </c:forEach>
-            <c:if test="${fn:length(matches) == 0}">
+            <c:if test="${fn:length(matches.matches()) == 0}">
                 <tr>
                     <td colspan="3" style="text-align:center; color:#888;">
                         No matches found
@@ -86,15 +86,15 @@
             </tbody>
         </table>
 
-        <c:if test="${hasPrev or hasNext}">
-            <c:if test="${totalPages > 1}">
+        <c:if test="${matches.hasPrevious() or matches.hasNext()}">
+            <c:if test="${matches.totalPages() > 1}">
                 <div class="pagination">
                     <!-- Кнопка "Предыдущая" -->
-                    <c:if test="${currentPage > 1}">
+                    <c:if test="${matches.page() > 1}">
 
                         <c:url var="pageUrl" value="/matches">
-                            <c:param name="page" value="${currentPage - 1}"/>
-                            <c:param name="filter_by_player_name" value="${filter}"/>
+                            <c:param name="page" value="${matches.page() - 1}"/>
+                            <c:param name="filter_by_player_name" value="${matches.filter()}"/>
                         </c:url>
                         <a class="pagination-btn prev-btn" href="${pageUrl}">< Prev</a>
 
@@ -102,18 +102,18 @@
 
                     <!-- Умная нумерация страниц -->
                     <c:choose>
-                        <c:when test="${totalPages <= 7}">
+                        <c:when test="${matches.totalPages() <= 7}">
                             <!-- Если страниц мало, показываем все -->
-                            <c:forEach begin="1" end="${totalPages}" var="pageNum">
+                            <c:forEach begin="1" end="${matches.totalPages()}" var="pageNum">
                                 <c:choose>
-                                    <c:when test="${pageNum == currentPage}">
+                                    <c:when test="${pageNum == matches.page()}">
                                         <span class="pagination-btn current-page">${pageNum}</span>
                                     </c:when>
                                     <c:otherwise>
 
                                         <c:url var="pageUrl" value="/matches">
                                             <c:param name="page" value="${pageNum}"/>
-                                            <c:param name="filter_by_player_name" value="${filter}"/>
+                                            <c:param name="filter_by_player_name" value="${matches.filter()}"/>
                                         </c:url>
                                         <a class="pagination-btn" href="${pageUrl}">${pageNum}</a>
 
@@ -125,65 +125,65 @@
                             <!-- Если страниц много, показываем урезанный список -->
                             <!-- Всегда показываем первую страницу -->
                             <c:choose>
-                                <c:when test="${1 == currentPage}">
+                                <c:when test="${1 == matches.page()}">
                                     <span class="pagination-btn current-page">1</span>
                                 </c:when>
                                 <c:otherwise>
                                     <c:url var="pageUrl" value="/matches">
                                         <c:param name="page" value="1"/>
-                                        <c:param name="filter_by_player_name" value="${filter}"/>
+                                        <c:param name="filter_by_player_name" value="${matches.filter()}"/>
                                     </c:url>
                                     <a class="pagination-btn" href="${pageUrl}">1</a>
                                 </c:otherwise>
                             </c:choose>
 
-                            <c:if test="${currentPage > 4}">
+                            <c:if test="${matches.page() > 4}">
                                 <span class="pagination-ellipsis">...</span>
                             </c:if>
 
                             <!-- Показываем страницы вокруг текущей -->
-                            <c:forEach var="pageNum" begin="${currentPage - 2 > 2 ? currentPage - 2 : 2}"
-                                       end="${currentPage + 2 < totalPages - 1 ? currentPage + 2 : totalPages - 1}">
+                            <c:forEach var="pageNum" begin="${matches.page() - 2 > 2 ? matches.page() - 2 : 2}"
+                                       end="${matches.page() + 2 < matches.totalPages() - 1 ? matches.page() + 2 : matches.totalPages() - 1}">
                                 <c:choose>
-                                    <c:when test="${pageNum == currentPage}">
+                                    <c:when test="${pageNum == matches.page()}">
                                         <span class="pagination-btn current-page">${pageNum}</span>
                                     </c:when>
                                     <c:otherwise>
                                         <c:url var="pageUrl" value="/matches">
                                             <c:param name="page" value="${pageNum}"/>
-                                            <c:param name="filter_by_player_name" value="${filter}"/>
+                                            <c:param name="filter_by_player_name" value="${matches.filter()}"/>
                                         </c:url>
                                         <a class="pagination-btn" href="${pageUrl}">${pageNum}</a>
                                     </c:otherwise>
                                 </c:choose>
                             </c:forEach>
 
-                            <c:if test="${currentPage < totalPages - 3}">
+                            <c:if test="${matches.page() < matches.totalPages() - 3}">
                                 <span class="pagination-ellipsis">...</span>
                             </c:if>
 
                             <!-- Всегда показываем последнюю страницу -->
                             <c:choose>
-                                <c:when test="${totalPages == currentPage}">
-                                    <span class="pagination-btn current-page">${totalPages}</span>
+                                <c:when test="${matches.totalPages() == matches.page()}">
+                                    <span class="pagination-btn current-page">${matches.totalPages()}</span>
                                 </c:when>
                                 <c:otherwise>
                                     <c:url var="pageUrl" value="/matches">
-                                        <c:param name="page" value="${totalPages}"/>
-                                        <c:param name="filter_by_player_name" value="${filter}"/>
+                                        <c:param name="page" value="${matches.totalPages()}"/>
+                                        <c:param name="filter_by_player_name" value="${matches.filter()}"/>
                                     </c:url>
-                                    <a class="pagination-btn" href="${pageUrl}">${totalPages}</a>
+                                    <a class="pagination-btn" href="${pageUrl}">${matches.totalPages()}</a>
                                 </c:otherwise>
                             </c:choose>
                         </c:otherwise>
                     </c:choose>
 
                     <!-- Кнопка "Следующая" -->
-                    <c:if test="${currentPage < totalPages}">
+                    <c:if test="${matches.page() < matches.totalPages()}">
 
                         <c:url var="pageUrl" value="/matches">
-                            <c:param name="page" value="${currentPage + 1}"/>
-                            <c:param name="filter_by_player_name" value="${filter}"/>
+                            <c:param name="page" value="${matches.page() + 1}"/>
+                            <c:param name="filter_by_player_name" value="${matches.filter()}"/>
                         </c:url>
                         <a class="pagination-btn next-btn" href="${pageUrl}">Next ></a>
 

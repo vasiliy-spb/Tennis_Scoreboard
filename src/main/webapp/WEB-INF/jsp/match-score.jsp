@@ -40,12 +40,12 @@
                     <th class="table-text">Player</th>
                     <th class="table-text">Sets</th>
                     <c:choose>
-                        <c:when test="${!isFinished}">
+                        <c:when test="${!match.finished()}">
                             <th class="table-text">Games</th>
                             <th class="table-text">Points</th>
                             <th class="table-text">Action</th>
                         </c:when>
-                        <c:when test="${isFinished}">
+                        <c:when test="${match.finished()}">
                             <th class="table-text">Result</th>
                         </c:when>
                     </c:choose>
@@ -53,24 +53,24 @@
                 </thead>
                 <tbody>
                 <tr class="player1">
-                    <td class="table-text">${firstPlayer.name}</td>
-                    <td class="table-text">${match.getScoreValue(firstPlayer)}</td>
+                    <td class="table-text">${match.firstPlayerName()}</td>
+                    <td class="table-text">${match.firstPlayerMatchScore()}</td>
                     <c:choose>
-                        <c:when test="${!isFinished}">
-                            <td class="table-text">${match.getCurrentSetValue(firstPlayer)}</td>
-                            <td class="table-text">${match.getCurrentGameValue(firstPlayer)}</td>
+                        <c:when test="${!match.finished()}">
+                            <td class="table-text">${match.firstPlayerSetScore()}</td>
+                            <td class="table-text">${match.firstPlayerGameScore()}</td>
                         </c:when>
                     </c:choose>
                     <td class="table-text">
                         <c:choose>
-                            <c:when test="${!isFinished}">
+                            <c:when test="${!match.finished()}">
                                 <form action="${pageContext.request.contextPath}/match-score" method="post">
-                                    <input type="hidden" name="uuid" value="${uuid}">
-                                    <input type="hidden" name="playerName" value="${firstPlayer.name}">
+                                    <input type="hidden" name="uuid" value="${match.id()}">
+                                    <input type="hidden" name="playerName" value="${match.firstPlayerName()}">
                                     <button type="submit" class="score-btn">Point</button>
                                 </form>
                             </c:when>
-                            <c:when test="${winnerName.equals(firstPlayer.name)}">
+                            <c:when test="${match.winnerName() != null && match.winnerName().equals(match.firstPlayerName())}">
                                 <span class="winner-text">Winner</span>
                             </c:when>
                             <c:otherwise>
@@ -81,24 +81,24 @@
                 </tr>
 
                 <tr class="player2">
-                    <td class="table-text">${secondPlayer.name}</td>
-                    <td class="table-text">${match.getScoreValue(secondPlayer)}</td>
+                    <td class="table-text">${match.secondPlayerName()}</td>
+                    <td class="table-text">${match.secondPlayerMatchScore()}</td>
                     <c:choose>
-                        <c:when test="${!isFinished}">
-                            <td class="table-text">${match.getCurrentSetValue(secondPlayer)}</td>
-                            <td class="table-text">${match.getCurrentGameValue(secondPlayer)}</td>
+                        <c:when test="${!match.finished()}">
+                            <td class="table-text">${match.secondPlayerSetScore()}</td>
+                            <td class="table-text">${match.secondPlayerGameScore()}</td>
                         </c:when>
                     </c:choose>
                     <td class="table-text">
                         <c:choose>
-                            <c:when test="${!isFinished}">
+                            <c:when test="${!match.finished()}">
                                 <form action="${pageContext.request.contextPath}/match-score" method="post">
-                                    <input type="hidden" name="uuid" value="${uuid}">
-                                    <input type="hidden" name="playerName" value="${secondPlayer.name}">
+                                    <input type="hidden" name="uuid" value="${match.id()}">
+                                    <input type="hidden" name="playerName" value="${match.secondPlayerName()}">
                                     <button type="submit" class="score-btn">Point</button>
                                 </form>
                             </c:when>
-                            <c:when test="${winnerName.equals(secondPlayer.name)}">
+                            <c:when test="${match.winnerName() != null && match.winnerName().equals(match.secondPlayerName())}">
                                 <span class="winner-text">Winner</span>
                             </c:when>
                             <c:otherwise>
