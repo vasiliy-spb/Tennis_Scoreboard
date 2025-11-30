@@ -1,10 +1,8 @@
 package dev.chearcode.servlet;
 
-import dev.chearcode.config.ContextAttribute;
 import dev.chearcode.dto.CreateMatchRequestDto;
 import dev.chearcode.exception.ValidationException;
 import dev.chearcode.service.MatchService;
-import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -27,9 +25,8 @@ public class NewMatchServlet extends BaseServlet {
     private Validator validator;
 
     @Override
-    public void init(ServletConfig config) throws ServletException {
-        super.init(config);
-        matchService = (MatchService) config.getServletContext().getAttribute(ContextAttribute.MATCH_SERVICE);
+    protected void injectDependencies() {
+        this.matchService = getBean(MatchService.class);
         try (ValidatorFactory validatorFactory = Validation.buildDefaultValidatorFactory()) {
             this.validator = validatorFactory.getValidator();
         }

@@ -1,5 +1,6 @@
 package dev.chearcode.servlet;
 
+import dev.chearcode.config.ApplicationContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,6 +19,22 @@ public abstract class BaseServlet extends HttpServlet {
     private static final String PARAMETER_PREFIX = "?";
     private static final String PARAMETER_EQUAL = "=";
     private static final String PARAMETER_DELIMITER = "&";
+    private ApplicationContext applicationContext;
+
+    @Override
+    public void init() throws ServletException {
+        super.init();
+        this.applicationContext =
+                (ApplicationContext) getServletContext().getAttribute(ApplicationContext.class.getSimpleName());
+        injectDependencies();
+    }
+
+    protected void injectDependencies() {
+    }
+
+    protected <T> T getBean(Class<T> beanClass) {
+        return applicationContext.getBean(beanClass);
+    }
 
     protected void forwardTo(
             String pageName,

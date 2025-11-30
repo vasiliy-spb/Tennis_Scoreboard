@@ -1,6 +1,5 @@
 package dev.chearcode.servlet;
 
-import dev.chearcode.config.ContextAttribute;
 import dev.chearcode.entity.Match;
 import dev.chearcode.entity.Player;
 import dev.chearcode.exception.EntityNotFoundException;
@@ -8,7 +7,6 @@ import dev.chearcode.model.TennisMatch;
 import dev.chearcode.repository.MatchRepository;
 import dev.chearcode.service.OngoingMatchesService;
 import dev.chearcode.validation.UuidValidator;
-import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -24,11 +22,9 @@ public class MatchScoreServlet extends BaseServlet {
     private MatchRepository matchRepository;
 
     @Override
-    public void init(ServletConfig config) throws ServletException {
-        super.init(config);
-        this.ongoingMatchesService =
-                (OngoingMatchesService) getServletContext().getAttribute(ContextAttribute.ONGOING_MATCH_SERVICE);
-        this.matchRepository = (MatchRepository) getServletContext().getAttribute(ContextAttribute.MATCH_REPOSITORY);
+    protected void injectDependencies() {
+        this.ongoingMatchesService = getBean(OngoingMatchesService.class);
+        this.matchRepository = getBean(MatchRepository.class);
     }
 
     @Override

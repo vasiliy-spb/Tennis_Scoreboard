@@ -1,9 +1,7 @@
 package dev.chearcode.servlet;
 
-import dev.chearcode.config.ContextAttribute;
 import dev.chearcode.repository.MatchRepository;
 import dev.chearcode.util.TestDataInitializer;
-import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -19,9 +17,8 @@ public class DataInitializationServlet extends BaseServlet {
     private MatchRepository matchRepository;
 
     @Override
-    public void init(ServletConfig config) throws ServletException {
-        super.init(config);
-        matchRepository = (MatchRepository) getServletContext().getAttribute(ContextAttribute.MATCH_REPOSITORY);
+    protected void injectDependencies() {
+        this.matchRepository = getBean(MatchRepository.class);
     }
 
     @Override

@@ -1,0 +1,56 @@
+package dev.chearcode.config;
+
+import dev.chearcode.exception.BeanNotFoundException;
+import dev.chearcode.repository.MatchRepository;
+import dev.chearcode.repository.MatchRepositoryImpl;
+import dev.chearcode.service.MatchService;
+import dev.chearcode.service.OngoingMatchesService;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+public final class ApplicationContext {
+    private final Map<Class<?>, Object> beans = new ConcurrentHashMap<>();
+
+    private ApplicationContext() {
+        initializeBeans();
+    }
+
+    public static ApplicationContext getInstance() {
+        return Holder.INSTANCE;
+    }
+
+    public <T> T getBean(Class<T> beanClass) {
+        if (!beans.containsKey(beanClass)) {
+            throw new BeanNotFoundException("Bean not found for: " + beanClass);
+        }
+
+        return beanClass.cast(beans.get(beanClass));
+    }
+
+    public <T> void registerBean(Class<T> beanClass, T beanInstance) {
+        beans.put(beanClass, beanInstance);
+    }
+
+    public void shutdown() {
+        HibernateManager.closeSessionFactory();
+        beans.clear();
+    }
+
+    private void initializeBeans() {
+        HibernateManager.init();
+
+        MatchRepository matchRepository = new MatchRepositoryImpl();
+        registerBean(MatchRepository.class, matchRepository);
+
+        OngoingMatchesService ongoingMatchesService = new OngoingMatchesService();
+        registerBean(OngoingMatchesService.class, ongoingMatchesService);
+
+        MatchService matchService = new MatchService(matchRepository, ongoingMatchesService);
+        registerBean(MatchService.class, matchService);
+    }
+
+    private static class Holder {
+        private static final ApplicationContext INSTANCE = new ApplicationContext();
+    }
+}

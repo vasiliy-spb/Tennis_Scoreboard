@@ -1,10 +1,8 @@
 package dev.chearcode.servlet;
 
-import dev.chearcode.config.ContextAttribute;
 import dev.chearcode.entity.Match;
 import dev.chearcode.service.MatchService;
 import dev.chearcode.util.PaginationHelper;
-import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -20,9 +18,8 @@ public class MatchesServlet extends BaseServlet {
     private MatchService matchService;
 
     @Override
-    public void init(ServletConfig config) throws ServletException {
-        super.init(config);
-        this.matchService = (MatchService) getServletContext().getAttribute(ContextAttribute.MATCH_SERVICE);
+    protected void injectDependencies() {
+        this.matchService = getBean(MatchService.class);
     }
 
     @Override
