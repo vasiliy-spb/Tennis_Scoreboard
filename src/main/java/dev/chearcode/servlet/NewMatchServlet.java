@@ -3,7 +3,6 @@ package dev.chearcode.servlet;
 import dev.chearcode.dto.CreateMatchRequestDto;
 import dev.chearcode.exception.ValidationException;
 import dev.chearcode.service.OngoingMatchService;
-import dev.chearcode.service.OngoingMatchServiceImpl;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -26,7 +25,7 @@ public class NewMatchServlet extends BaseServlet {
     @Override
     protected void injectDependencies() {
         this.validator = getBean(Validator.class);
-        this.ongoingMatchService = getBean(OngoingMatchServiceImpl.class);
+        this.ongoingMatchService = getBean(OngoingMatchService.class);
     }
 
     @Override

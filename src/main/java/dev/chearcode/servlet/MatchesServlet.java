@@ -18,7 +18,7 @@ public class MatchesServlet extends BaseServlet {
 
     @Override
     protected void injectDependencies() {
-        this.persistenceMatchService = getBean(PersistenceMatchServiceImpl.class);
+        this.persistenceMatchService = getBean(PersistenceMatchService.class);
     }
 
     @Override

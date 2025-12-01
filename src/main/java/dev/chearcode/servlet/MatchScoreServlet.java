@@ -20,7 +20,7 @@ public class MatchScoreServlet extends BaseServlet {
 
     @Override
     protected void injectDependencies() {
-        this.ongoingMatchService = getBean(OngoingMatchServiceImpl.class);
+        this.ongoingMatchService = getBean(OngoingMatchService.class);
     }
 
     @Override
