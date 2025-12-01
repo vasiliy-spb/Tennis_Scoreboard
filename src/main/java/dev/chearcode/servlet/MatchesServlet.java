@@ -2,6 +2,7 @@ package dev.chearcode.servlet;
 
 import dev.chearcode.dto.MatchesDto;
 import dev.chearcode.service.PersistenceMatchService;
+import dev.chearcode.service.PersistenceMatchServiceImpl;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,7 +18,7 @@ public class MatchesServlet extends BaseServlet {
 
     @Override
     protected void injectDependencies() {
-        this.persistenceMatchService = getBean(PersistenceMatchService.class);
+        this.persistenceMatchService = getBean(PersistenceMatchServiceImpl.class);
     }
 
     @Override

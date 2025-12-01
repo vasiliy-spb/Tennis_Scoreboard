@@ -3,6 +3,7 @@ package dev.chearcode.servlet;
 import dev.chearcode.dto.OngoingMatchDto;
 import dev.chearcode.exception.ValidationException;
 import dev.chearcode.service.OngoingMatchService;
+import dev.chearcode.service.OngoingMatchServiceImpl;
 import dev.chearcode.validation.UuidValidator;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -19,14 +20,14 @@ public class MatchScoreServlet extends BaseServlet {
 
     @Override
     protected void injectDependencies() {
-        this.ongoingMatchService = getBean(OngoingMatchService.class);
+        this.ongoingMatchService = getBean(OngoingMatchServiceImpl.class);
     }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         UUID uuid = getUuidParam("uuid", req);
 
-        OngoingMatchDto matchDto = ongoingMatchService.getOngoingMatch(uuid);
+        OngoingMatchDto matchDto = ongoingMatchService.get(uuid);
 
         req.setAttribute("match", matchDto);
 
@@ -46,7 +47,7 @@ public class MatchScoreServlet extends BaseServlet {
 
         validate(playerName);
 
-        OngoingMatchDto matchDto = ongoingMatchService.addPointToMatch(matchId, playerName);
+        OngoingMatchDto matchDto = ongoingMatchService.addPointTo(matchId, playerName);
 
         req.setAttribute("match", matchDto);
 

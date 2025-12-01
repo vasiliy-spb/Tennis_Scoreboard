@@ -1,12 +1,13 @@
 package dev.chearcode.config;
 
 import dev.chearcode.exception.BeanNotFoundException;
+import dev.chearcode.mapper.DtoModelMatchMapper;
+import dev.chearcode.mapper.DtoModelPlayerMapper;
+import dev.chearcode.mapper.EntityDtoMatchMapper;
+import dev.chearcode.mapper.ModelEntityMatchMapper;
 import dev.chearcode.repository.MatchRepository;
 import dev.chearcode.repository.MatchRepositoryImpl;
-import dev.chearcode.service.DataInitializationService;
-import dev.chearcode.service.OngoingMatchService;
-import dev.chearcode.service.OngoingMatchStorage;
-import dev.chearcode.service.PersistenceMatchService;
+import dev.chearcode.service.*;
 import dev.chearcode.util.TestDataInitializer;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
@@ -55,13 +56,23 @@ public final class ApplicationContext {
         TestDataInitializer testDataInitializer = new TestDataInitializer(matchRepository);
         registerBean(TestDataInitializer.class, testDataInitializer);
 
-        PersistenceMatchService persistenceMatchService = new PersistenceMatchService(matchRepository);
+        PersistenceMatchService persistenceMatchService = new PersistenceMatchServiceImpl(
+                matchRepository,
+                ModelEntityMatchMapper.INSTANCE,
+                EntityDtoMatchMapper.INSTANCE
+        );
         registerBean(PersistenceMatchService.class, persistenceMatchService);
 
-        OngoingMatchService ongoingMatchService = new OngoingMatchService(ongoingMatchStorage, persistenceMatchService);
+        OngoingMatchService ongoingMatchService = new OngoingMatchServiceImpl(
+                ongoingMatchStorage,
+                persistenceMatchService,
+                DtoModelMatchMapper.INSTANCE,
+                DtoModelPlayerMapper.INSTANCE
+        );
         registerBean(OngoingMatchService.class, ongoingMatchService);
 
-        DataInitializationService dataInitializationService = new DataInitializationService(matchRepository, testDataInitializer);
+        DataInitializationService dataInitializationService =
+                new DataInitializationService(matchRepository, testDataInitializer);
         registerBean(DataInitializationService.class, dataInitializationService);
 
         try (ValidatorFactory validatorFactory = Validation.buildDefaultValidatorFactory()) {
