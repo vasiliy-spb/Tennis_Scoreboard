@@ -14,8 +14,10 @@ public class OngoingMatchesStorage {
         this.matches = new ConcurrentHashMap<>();
     }
 
-    public void add(UUID matchId, TennisMatch match) {
+    public UUID add(TennisMatch match) {
+        UUID matchId = UUID.randomUUID();
         matches.put(matchId, match);
+        return matchId;
     }
 
     public TennisMatch get(UUID matchId) {

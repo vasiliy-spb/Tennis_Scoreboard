@@ -2,7 +2,7 @@ package dev.chearcode.servlet;
 
 import dev.chearcode.dto.CreateMatchRequestDto;
 import dev.chearcode.exception.ValidationException;
-import dev.chearcode.service.MatchService;
+import dev.chearcode.service.OngoingMatchService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -19,13 +19,13 @@ import java.util.UUID;
 public class NewMatchServlet extends BaseServlet {
     private static final String PAGE_NAME = "new-match";
     private static final String REDIRECT_SUB_PATH = "match-score";
-    private MatchService matchService;
     private Validator validator;
+    private OngoingMatchService ongoingMatchService;
 
     @Override
     protected void injectDependencies() {
-        this.matchService = getBean(MatchService.class);
         this.validator = getBean(Validator.class);
+        this.ongoingMatchService = getBean(OngoingMatchService.class);
     }
 
     @Override
@@ -42,7 +42,7 @@ public class NewMatchServlet extends BaseServlet {
 
         validate(requestDto);
 
-        UUID matchId = matchService.createMatch(requestDto);
+        UUID matchId = ongoingMatchService.createMatch(requestDto);
 
         setAttribute("firstPlayerName", firstPlayerName, req);
         setAttribute("secondPlayerName", secondPlayerName, req);

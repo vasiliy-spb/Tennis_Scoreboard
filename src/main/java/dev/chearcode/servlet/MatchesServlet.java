@@ -1,7 +1,7 @@
 package dev.chearcode.servlet;
 
 import dev.chearcode.dto.MatchesDto;
-import dev.chearcode.service.MatchService;
+import dev.chearcode.service.PersistenceMatchService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -13,11 +13,11 @@ import java.io.IOException;
 public class MatchesServlet extends BaseServlet {
     private static final String PAGE_NAME = "matches";
     private static final int MATCHES_PER_PAGE = 20;
-    private MatchService matchService;
+    private PersistenceMatchService persistenceMatchService;
 
     @Override
     protected void injectDependencies() {
-        this.matchService = getBean(MatchService.class);
+        this.persistenceMatchService = getBean(PersistenceMatchService.class);
     }
 
     @Override
@@ -25,7 +25,7 @@ public class MatchesServlet extends BaseServlet {
         String filter = sanitizeInput(req.getParameter("filter_by_player_name"));
         String pageParam = req.getParameter("page");
 
-        MatchesDto matchesDto = matchService.getMatches(filter, MATCHES_PER_PAGE, pageParam);
+        MatchesDto matchesDto = persistenceMatchService.getMatches(filter, MATCHES_PER_PAGE, pageParam);
 
         req.setAttribute("matches", matchesDto);
 
