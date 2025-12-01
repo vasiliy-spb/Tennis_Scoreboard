@@ -7,10 +7,10 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class OngoingMatchesStorage {
+public class OngoingMatchStorage {
     private final Map<UUID, TennisMatch> matches;
 
-    public OngoingMatchesStorage() {
+    public OngoingMatchStorage() {
         this.matches = new ConcurrentHashMap<>();
     }
 

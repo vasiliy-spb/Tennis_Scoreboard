@@ -10,28 +10,28 @@ import dev.chearcode.model.TennisPlayer;
 import java.util.UUID;
 
 public class OngoingMatchService {
-    private final OngoingMatchesStorage ongoingMatchesStorage;
+    private final OngoingMatchStorage ongoingMatchStorage;
     private final PersistenceMatchService persistenceMatchService;
 
 
-    public OngoingMatchService(OngoingMatchesStorage ongoingMatchesStorage, PersistenceMatchService persistenceMatchService) {
-        this.ongoingMatchesStorage = ongoingMatchesStorage;
+    public OngoingMatchService(OngoingMatchStorage ongoingMatchStorage, PersistenceMatchService persistenceMatchService) {
+        this.ongoingMatchStorage = ongoingMatchStorage;
         this.persistenceMatchService = persistenceMatchService;
     }
 
     public UUID createMatch(CreateMatchRequestDto requestDto) {
         TennisMatch tennisMatch = DtoModelMatchMapper.INSTANCE.toTennisMatch(requestDto);
 
-        return ongoingMatchesStorage.add(tennisMatch);
+        return ongoingMatchStorage.add(tennisMatch);
     }
 
     public OngoingMatchDto getOngoingMatch(UUID matchId) {
-        TennisMatch tennisMatch = ongoingMatchesStorage.get(matchId);
+        TennisMatch tennisMatch = ongoingMatchStorage.get(matchId);
         return DtoModelMatchMapper.INSTANCE.toOngoingMatchDto(tennisMatch, matchId);
     }
 
     public OngoingMatchDto addPointToMatch(UUID matchId, String playerName) {
-        TennisMatch tennisMatch = ongoingMatchesStorage.get(matchId);
+        TennisMatch tennisMatch = ongoingMatchStorage.get(matchId);
         addPoint(playerName, tennisMatch);
 
         if (tennisMatch.isFinished()) {
@@ -47,7 +47,7 @@ public class OngoingMatchService {
     }
 
     private void finishMatch(UUID matchId, TennisMatch tennisMatch) {
-        ongoingMatchesStorage.remove(matchId);
+        ongoingMatchStorage.remove(matchId);
         persistenceMatchService.saveFinishedMatch(tennisMatch);
     }
 }

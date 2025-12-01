@@ -5,7 +5,7 @@ import dev.chearcode.repository.MatchRepository;
 import dev.chearcode.repository.MatchRepositoryImpl;
 import dev.chearcode.service.DataInitializationService;
 import dev.chearcode.service.OngoingMatchService;
-import dev.chearcode.service.OngoingMatchesStorage;
+import dev.chearcode.service.OngoingMatchStorage;
 import dev.chearcode.service.PersistenceMatchService;
 import dev.chearcode.util.TestDataInitializer;
 import jakarta.validation.Validation;
@@ -49,8 +49,8 @@ public final class ApplicationContext {
         MatchRepository matchRepository = new MatchRepositoryImpl();
         registerBean(MatchRepository.class, matchRepository);
 
-        OngoingMatchesStorage ongoingMatchesStorage = new OngoingMatchesStorage();
-        registerBean(OngoingMatchesStorage.class, ongoingMatchesStorage);
+        OngoingMatchStorage ongoingMatchStorage = new OngoingMatchStorage();
+        registerBean(OngoingMatchStorage.class, ongoingMatchStorage);
 
         TestDataInitializer testDataInitializer = new TestDataInitializer(matchRepository);
         registerBean(TestDataInitializer.class, testDataInitializer);
@@ -58,7 +58,7 @@ public final class ApplicationContext {
         PersistenceMatchService persistenceMatchService = new PersistenceMatchService(matchRepository);
         registerBean(PersistenceMatchService.class, persistenceMatchService);
 
-        OngoingMatchService ongoingMatchService = new OngoingMatchService(ongoingMatchesStorage, persistenceMatchService);
+        OngoingMatchService ongoingMatchService = new OngoingMatchService(ongoingMatchStorage, persistenceMatchService);
         registerBean(OngoingMatchService.class, ongoingMatchService);
 
         DataInitializationService dataInitializationService = new DataInitializationService(matchRepository, testDataInitializer);
