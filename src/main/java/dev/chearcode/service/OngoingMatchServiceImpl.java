@@ -15,7 +15,12 @@ public class OngoingMatchServiceImpl implements OngoingMatchService {
     private final DtoModelMatchMapper dtoModelMatchMapper;
     private final DtoModelPlayerMapper dtoModelPlayerMapper;
 
-    public OngoingMatchServiceImpl(OngoingMatchStorage ongoingMatchStorage, PersistenceMatchService persistenceMatchService, DtoModelMatchMapper dtoModelMatchMapper, DtoModelPlayerMapper dtoModelPlayerMapper) {
+    public OngoingMatchServiceImpl(
+            OngoingMatchStorage ongoingMatchStorage,
+            PersistenceMatchService persistenceMatchService,
+            DtoModelMatchMapper dtoModelMatchMapper,
+            DtoModelPlayerMapper dtoModelPlayerMapper
+    ) {
         this.ongoingMatchStorage = ongoingMatchStorage;
         this.persistenceMatchService = persistenceMatchService;
         this.dtoModelMatchMapper = dtoModelMatchMapper;

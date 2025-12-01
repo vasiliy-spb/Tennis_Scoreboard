@@ -53,7 +53,7 @@ public final class ApplicationContext {
         MatchRepository matchRepository = new MatchRepositoryImpl();
         registerBean(MatchRepository.class, matchRepository);
 
-        OngoingMatchStorage ongoingMatchStorage = new OngoingMatchStorage();
+        OngoingMatchStorage ongoingMatchStorage = new InMemoryOngoingMatchStorage();
         registerBean(OngoingMatchStorage.class, ongoingMatchStorage);
 
         TestDataInitializer testDataInitializer = new TestDataInitializer(matchRepository);
