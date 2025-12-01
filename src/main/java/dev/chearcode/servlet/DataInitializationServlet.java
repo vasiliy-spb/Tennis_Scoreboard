@@ -15,7 +15,7 @@ import java.util.Map;
 public class DataInitializationServlet extends BaseServlet {
     private static final String PAGE_NAME = "init-data";
     private static final String REDIRECT_SUB_PATH = "matches";
-    private static final int MAX_MATCH_QUANTITY = 200;
+    private static final int MAX_MATCH_QUANTITY = 3000;
     private DataInitializationService dataInitializationService;
 
     @Override
