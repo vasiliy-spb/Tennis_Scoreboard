@@ -3,19 +3,17 @@ package dev.chearcode.util;
 import dev.chearcode.entity.Match;
 import dev.chearcode.entity.Player;
 import dev.chearcode.repository.MatchRepository;
+import lombok.RequiredArgsConstructor;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
+@RequiredArgsConstructor
 public class TestDataInitializer {
     private static final ThreadLocalRandom RANDOM = ThreadLocalRandom.current();
     private final MatchRepository matchRepository;
-
-    public TestDataInitializer(MatchRepository matchRepository) {
-        this.matchRepository = matchRepository;
-    }
 
     public void initialize(int matchCount, NameSet nameSet) {
         List<Player> players = createPlayers(nameSet);

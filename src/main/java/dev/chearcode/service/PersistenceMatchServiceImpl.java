@@ -7,23 +7,15 @@ import dev.chearcode.mapper.ModelEntityMatchMapper;
 import dev.chearcode.model.TennisMatch;
 import dev.chearcode.repository.MatchRepository;
 import dev.chearcode.util.PaginationHelper;
+import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
+@RequiredArgsConstructor
 public class PersistenceMatchServiceImpl implements PersistenceMatchService {
     private final MatchRepository matchRepository;
     private final ModelEntityMatchMapper modelEntityMatchMapper;
     private final EntityDtoMatchMapper entityDtoMatchMapper;
-
-    public PersistenceMatchServiceImpl(
-            MatchRepository matchRepository,
-            ModelEntityMatchMapper modelEntityMatchMapper,
-            EntityDtoMatchMapper entityDtoMatchMapper
-    ) {
-        this.matchRepository = matchRepository;
-        this.modelEntityMatchMapper = modelEntityMatchMapper;
-        this.entityDtoMatchMapper = entityDtoMatchMapper;
-    }
 
     @Override
     public void save(TennisMatch tennisMatch) {

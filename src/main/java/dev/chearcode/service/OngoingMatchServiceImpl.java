@@ -6,26 +6,16 @@ import dev.chearcode.mapper.DtoModelMatchMapper;
 import dev.chearcode.mapper.DtoModelPlayerMapper;
 import dev.chearcode.model.TennisMatch;
 import dev.chearcode.model.TennisPlayer;
+import lombok.RequiredArgsConstructor;
 
 import java.util.UUID;
 
+@RequiredArgsConstructor
 public class OngoingMatchServiceImpl implements OngoingMatchService {
     private final OngoingMatchStorage ongoingMatchStorage;
     private final PersistenceMatchService persistenceMatchService;
     private final DtoModelMatchMapper dtoModelMatchMapper;
     private final DtoModelPlayerMapper dtoModelPlayerMapper;
-
-    public OngoingMatchServiceImpl(
-            OngoingMatchStorage ongoingMatchStorage,
-            PersistenceMatchService persistenceMatchService,
-            DtoModelMatchMapper dtoModelMatchMapper,
-            DtoModelPlayerMapper dtoModelPlayerMapper
-    ) {
-        this.ongoingMatchStorage = ongoingMatchStorage;
-        this.persistenceMatchService = persistenceMatchService;
-        this.dtoModelMatchMapper = dtoModelMatchMapper;
-        this.dtoModelPlayerMapper = dtoModelPlayerMapper;
-    }
 
     @Override
     public UUID create(CreateMatchRequestDto createMatchDto) {

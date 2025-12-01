@@ -2,15 +2,12 @@ package dev.chearcode.service;
 
 import dev.chearcode.repository.MatchRepository;
 import dev.chearcode.util.TestDataInitializer;
+import lombok.RequiredArgsConstructor;
 
+@RequiredArgsConstructor
 public class DataInitializationService {
     private final MatchRepository matchRepository;
     private final TestDataInitializer testDataInitializer;
-
-    public DataInitializationService(MatchRepository matchRepository, TestDataInitializer testDataInitializer) {
-        this.matchRepository = matchRepository;
-        this.testDataInitializer = testDataInitializer;
-    }
 
     public boolean canInitialize(long maxMatchQuantity) {
         return matchRepository.countAll() < maxMatchQuantity;

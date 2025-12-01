@@ -2,7 +2,8 @@ package dev.chearcode.config;
 
 import dev.chearcode.entity.Match;
 import dev.chearcode.entity.Player;
-import dev.chearcode.util.DatabaseConsoleManager;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.Metadata;
@@ -14,13 +15,12 @@ import java.io.InputStream;
 import java.util.Properties;
 
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class HibernateManager {
     private static SessionFactory sessionFactory = buildSessionFactory();
 
-    private HibernateManager() {
+    public static void init() {
     }
-
-    public static void init(){}
 
     public static Session getSession() {
         return sessionFactory.getCurrentSession();

@@ -1,11 +1,12 @@
 package dev.chearcode.util;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.util.function.Supplier;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class PaginationHelper {
-    private PaginationHelper() {
-    }
-
     public static Pagination calculatePagination(String pageParam, Supplier<Long> totalItemsCounter, int itemPerPage) {
         int currentPage = getPage(pageParam);
         long totalItems = totalItemsCounter.get();

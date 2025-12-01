@@ -1,7 +1,12 @@
 package dev.chearcode.entity;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Table(name = "matches",
         check = {
@@ -32,28 +37,9 @@ public class Match {
     @JoinColumn(name = "winner_id", nullable = false, updatable = false)
     private Player winner;
 
-    protected Match() {
-    }
-
     public Match(Player firstPlayer, Player secondPlayer, Player winner) {
         this.firstPlayer = firstPlayer;
         this.secondPlayer = secondPlayer;
         this.winner = winner;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public Player getFirstPlayer() {
-        return firstPlayer;
-    }
-
-    public Player getSecondPlayer() {
-        return secondPlayer;
-    }
-
-    public Player getWinner() {
-        return winner;
     }
 }

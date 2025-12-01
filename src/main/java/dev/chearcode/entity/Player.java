@@ -1,9 +1,14 @@
 package dev.chearcode.entity;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.util.Objects;
 
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Table(name = "players", indexes = {
         @Index(name = "uq_players_name", columnList = "name", unique = true)
@@ -18,19 +23,8 @@ public class Player {
     @Column(nullable = false, length = MAX_NAME_LENGTH)
     private String name;
 
-    protected Player() {
-    }
-
     public Player(String name) {
         this.name = name;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
     }
 
     @Override
