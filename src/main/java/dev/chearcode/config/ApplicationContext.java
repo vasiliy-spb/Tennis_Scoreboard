@@ -47,6 +47,9 @@ public final class ApplicationContext {
     private void initializeBeans() {
         HibernateManager.init();
 
+        ApplicationConfig applicationConfig = ApplicationConfig.getInstance();
+        registerBean(ApplicationConfig.class, applicationConfig);
+
         MatchRepository matchRepository = new MatchRepositoryImpl();
         registerBean(MatchRepository.class, matchRepository);
 
