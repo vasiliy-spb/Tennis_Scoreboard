@@ -48,12 +48,12 @@ public class TestDataInitializer {
             secondIndex = RANDOM.nextInt(totalPlayers);
         }
 
-        Player player1 = players.get(firstIndex);
-        Player player2 = players.get(secondIndex);
+        Player firstPlayer = players.get(firstIndex);
+        Player secondPlayer = players.get(secondIndex);
 
-        Player winner = RANDOM.nextBoolean() ? player1 : player2;
+        Player winner = RANDOM.nextBoolean() ? firstPlayer : secondPlayer;
 
-        return new Match(player1, player2, winner);
+        return new Match(firstPlayer, secondPlayer, winner);
     }
 
     public enum NameSet {
