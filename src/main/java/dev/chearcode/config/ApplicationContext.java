@@ -3,9 +3,11 @@ package dev.chearcode.config;
 import dev.chearcode.exception.BeanNotFoundException;
 import dev.chearcode.repository.MatchRepository;
 import dev.chearcode.repository.MatchRepositoryImpl;
-import dev.chearcode.service.PersistenceMatchService;
+import dev.chearcode.service.DataInitializationService;
 import dev.chearcode.service.OngoingMatchService;
 import dev.chearcode.service.OngoingMatchesStorage;
+import dev.chearcode.service.PersistenceMatchService;
+import dev.chearcode.util.TestDataInitializer;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import jakarta.validation.ValidatorFactory;
@@ -50,11 +52,17 @@ public final class ApplicationContext {
         OngoingMatchesStorage ongoingMatchesStorage = new OngoingMatchesStorage();
         registerBean(OngoingMatchesStorage.class, ongoingMatchesStorage);
 
+        TestDataInitializer testDataInitializer = new TestDataInitializer(matchRepository);
+        registerBean(TestDataInitializer.class, testDataInitializer);
+
         PersistenceMatchService persistenceMatchService = new PersistenceMatchService(matchRepository);
         registerBean(PersistenceMatchService.class, persistenceMatchService);
 
         OngoingMatchService ongoingMatchService = new OngoingMatchService(ongoingMatchesStorage, persistenceMatchService);
         registerBean(OngoingMatchService.class, ongoingMatchService);
+
+        DataInitializationService dataInitializationService = new DataInitializationService(matchRepository, testDataInitializer);
+        registerBean(DataInitializationService.class, dataInitializationService);
 
         try (ValidatorFactory validatorFactory = Validation.buildDefaultValidatorFactory()) {
             Validator validator = validatorFactory.getValidator();

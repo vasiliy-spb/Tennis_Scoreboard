@@ -1,6 +1,7 @@
 package dev.chearcode.filter;
 
 import dev.chearcode.exception.EntityNotFoundException;
+import dev.chearcode.exception.InitializationException;
 import dev.chearcode.exception.ValidationException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.RequestDispatcher;
@@ -37,6 +38,11 @@ public class ExceptionHandler extends HttpFilter {
             return;
         }
 
+        if (e instanceof InitializationException) {
+            forwardTo(req, "/WEB-INF/jsp/error.jsp", res);
+            return;
+        }
+
         if (statusCode == HttpServletResponse.SC_INTERNAL_SERVER_ERROR) {
             forwardTo(req, "/WEB-INF/jsp/error-500.jsp", res);
             return;
@@ -46,7 +52,7 @@ public class ExceptionHandler extends HttpFilter {
     }
 
     private int getStatusCode(Exception e) {
-        if (e instanceof ValidationException) {
+        if (e instanceof ValidationException || e instanceof InitializationException) {
             return HttpServletResponse.SC_BAD_REQUEST;
         }
         if (e instanceof EntityNotFoundException) {

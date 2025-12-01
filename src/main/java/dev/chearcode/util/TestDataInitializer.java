@@ -4,13 +4,12 @@ import dev.chearcode.entity.Match;
 import dev.chearcode.entity.Player;
 import dev.chearcode.repository.MatchRepository;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class TestDataInitializer {
+    private static final ThreadLocalRandom RANDOM = ThreadLocalRandom.current();
     private final MatchRepository matchRepository;
 
     public TestDataInitializer(MatchRepository matchRepository) {
@@ -18,48 +17,45 @@ public class TestDataInitializer {
     }
 
     public void initialize(int matchCount, NameSet nameSet) {
-        Map<String, Player> playerMap = createPlayers(nameSet);
+        List<Player> players = createPlayers(nameSet);
 
-        createMatches(matchCount, nameSet, playerMap);
+        createMatches(matchCount, players);
     }
 
-    private Map<String, Player> createPlayers(NameSet nameSet) {
-        Map<String, Player> playerMap = new HashMap<>();
-        for (String name : nameSet.names()) {
-            Player player = new Player(name);
-            playerMap.putIfAbsent(name, player);
-        }
-        return playerMap;
+    private List<Player> createPlayers(NameSet nameSet) {
+        return nameSet.names()
+                .stream()
+                .map(Player::new)
+                .toList();
     }
 
-    private void createMatches(int matchCount, NameSet nameSet, Map<String, Player> playerMap) {
-        ThreadLocalRandom random = ThreadLocalRandom.current();
-        List<String> nameList = new ArrayList<>(nameSet.names());
-
+    private void createMatches(int matchCount, List<Player> players) {
         for (int i = 0; i < matchCount; i++) {
-            int firstIndex = random.nextInt(nameList.size());
-            int secondIndex = random.nextInt(nameList.size());
-
-            while (firstIndex == secondIndex) {
-                secondIndex = random.nextInt(nameList.size());
-            }
-
-            Player player1 = playerMap.get(nameList.get(firstIndex));
-            Player player2 = playerMap.get(nameList.get(secondIndex));
-
-            Player winner = random.nextBoolean() ? player1 : player2;
-
-            createMatch(player1, player2, winner);
+            Match match = createMatch(players);
+            matchRepository.save(match);
         }
     }
 
-    private void createMatch(Player player1, Player player2, Player winner) {
-        Match match = new Match(player1, player2, winner);
-        matchRepository.save(match);
+    private Match createMatch(List<Player> players) {
+        int totalPlayers = players.size();
+
+        int firstIndex = RANDOM.nextInt(totalPlayers);
+        int secondIndex = RANDOM.nextInt(totalPlayers);
+
+        while (firstIndex == secondIndex) {
+            secondIndex = RANDOM.nextInt(totalPlayers);
+        }
+
+        Player player1 = players.get(firstIndex);
+        Player player2 = players.get(secondIndex);
+
+        Player winner = RANDOM.nextBoolean() ? player1 : player2;
+
+        return new Match(player1, player2, winner);
     }
 
     public enum NameSet {
-        REAL(List.of(
+        REAL(Set.of(
                 // top tennis players
                 "Roger Federer", "Rafael Nadal", "Novak Djokovic", "Andy Murray", "Stan Wawrinka",
                 "Daniil Medvedev", "Alexander Zverev", "Stefanos Tsitsipas", "Carlos Alcaraz", "Jannik Sinner",
@@ -76,7 +72,7 @@ public class TestDataInitializer {
                 "Barbora Krejcikova", "Elena Rybakina", "Ons Jabeur", "Jessica Pegula", "Beatriz Haddad Maia",
                 "Daria Kasatkina", "Liudmila Samsonova", "Veronika Kudermetova", "Ekaterina Alexandrova", "Anastasia Pavlyuchenkova"
         )),
-        COMICS(List.of(
+        COMICS(Set.of(
                 // Marvel
                 "Spider-Man", "Iron Man", "Captain America", "Thor", "Hulk", "Black Widow", "Hawkeye", "Wolverine", "Deadpool", "Magneto",
                 "Professor X", "Storm", "Jean Grey", "Cyclops", "Gambit", "Rogue", "Daredevil", "Doctor Strange", "Black Panther", "Captain Marvel",
@@ -91,13 +87,13 @@ public class TestDataInitializer {
                 "Deathstroke", "Reverse-Flash", "Captain Cold", "Heat Wave", "Gorilla Grodd", "Brainiac", "Sinestro", "Black Adam", "Zatanna", "John Constantine",
                 "Swamp Thing", "Blue Beetle", "Booster Gold", "Firestorm", "Hawkman", "Hawkgirl", "Vixen", "Static Shock", "Raven", "Beast Boy"
         ));
-        private final List<String> names;
+        private final Set<String> names;
 
-        NameSet(List<String> names) {
+        NameSet(Set<String> names) {
             this.names = names;
         }
 
-        protected List<String> names() {
+        private Set<String> names() {
             return this.names;
         }
     }
