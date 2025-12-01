@@ -4,6 +4,7 @@ import dev.chearcode.entity.Match;
 import dev.chearcode.entity.Player;
 import dev.chearcode.repository.MatchRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
@@ -23,10 +24,11 @@ public class TestDataInitializer {
     }
 
     private List<Player> createPlayers(NameSet nameSet) {
-        return nameSet.names()
-                .stream()
-                .map(Player::new)
-                .toList();
+        List<Player> players = new ArrayList<>();
+        for (String name : nameSet.names()) {
+            players.add(new Player(name));
+        }
+        return players;
     }
 
     private void createMatches(int matchCount, List<Player> players) {
