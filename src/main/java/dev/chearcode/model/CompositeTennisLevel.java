@@ -1,20 +1,21 @@
 package dev.chearcode.model;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.List;
-import java.util.Stack;
 
-public abstract class HighTennisLevel extends NumericPointLevel {
-    protected Stack<TennisLevel> levels;
+public abstract class CompositeTennisLevel extends NumericPointLevel {
+    protected Deque<TennisLevel> levels;
 
-    protected HighTennisLevel(TennisPlayer firstPlayer, TennisPlayer secondPlayer, int minScoreToWin) {
+    protected CompositeTennisLevel(TennisPlayer firstPlayer, TennisPlayer secondPlayer, int minScoreToWin) {
         super(firstPlayer, secondPlayer, minScoreToWin);
-        this.levels = new Stack<>();
+        this.levels = new ArrayDeque<>();
         levels.add(createInitialLevel());
     }
 
     @Override
     protected void addPoint(TennisPlayer player) {
-        TennisLevel current = levels.peek();
+        TennisLevel current = getActiveSubLevel();
         current.pointWonBy(player);
 
         if (current.isFinished()) {
@@ -30,7 +31,7 @@ public abstract class HighTennisLevel extends NumericPointLevel {
     }
 
     public TennisLevel getActiveSubLevel() {
-        return levels.peek();
+        return levels.peekLast();
     }
 
     protected abstract TennisLevel createInitialLevel();

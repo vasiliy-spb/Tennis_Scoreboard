@@ -1,6 +1,6 @@
 package dev.chearcode.model;
 
-public class TennisSet extends HighTennisLevel {
+public class TennisSet extends CompositeTennisLevel {
     private static final int MIN_SCORE_TO_WIN = 6;
     private static final int MIN_DIFF_TO_WIN = 2;
     private static final int ABS_SCORE_TO_WIN = 7;

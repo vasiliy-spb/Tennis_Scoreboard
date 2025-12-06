@@ -1,6 +1,6 @@
 package dev.chearcode.model;
 
-public class TennisMatch extends HighTennisLevel {
+public class TennisMatch extends CompositeTennisLevel {
     private static final int MIN_SCORE_TO_WIN = 2;
     private static final int MIN_DIFF_TO_WIN = 1;
 
@@ -30,7 +30,7 @@ public class TennisMatch extends HighTennisLevel {
 
     public String getCurrentGameValue(TennisPlayer player) {
         TennisLevel subLevel = getActiveSubLevel();
-        if (subLevel instanceof HighTennisLevel set) {
+        if (subLevel instanceof CompositeTennisLevel set) {
             TennisLevel game = set.getActiveSubLevel();
             return game.getScoreValue(player);
         }

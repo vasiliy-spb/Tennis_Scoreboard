@@ -1,6 +1,7 @@
 package dev.chearcode.model;
 
 public abstract class NumericPointLevel extends BaseLevel<Integer> {
+    private static final int INITIAL_SCORE = 0;
     private final int minScoreToWin;
 
     public NumericPointLevel(TennisPlayer firstPlayer, TennisPlayer secondPlayer, int minScoreToWin) {
@@ -10,12 +11,13 @@ public abstract class NumericPointLevel extends BaseLevel<Integer> {
 
     @Override
     protected Integer getInitScore() {
-        return 0;
+        return INITIAL_SCORE;
     }
 
     @Override
     protected TennisPlayer getWinnerByScore() {
-        return scores.get(firstPlayer) > scores.get(secondPlayer) ? firstPlayer : secondPlayer;
+        return scores.get(firstPlayer) > scores.get(secondPlayer) ?
+                firstPlayer : secondPlayer;
     }
 
     @Override

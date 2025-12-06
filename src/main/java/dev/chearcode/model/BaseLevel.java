@@ -1,10 +1,14 @@
 package dev.chearcode.model;
 
+import lombok.Getter;
+
 import java.util.HashMap;
 import java.util.Map;
 
 public abstract class BaseLevel<T> implements TennisLevel {
+    @Getter
     protected final TennisPlayer firstPlayer;
+    @Getter
     protected final TennisPlayer secondPlayer;
     protected final Map<TennisPlayer, T> scores;
 
@@ -45,14 +49,6 @@ public abstract class BaseLevel<T> implements TennisLevel {
             throw new IllegalStateException("There is no winner yet.");
         }
         return getWinnerByScore();
-    }
-
-    public TennisPlayer getFirstPlayer() {
-        return firstPlayer;
-    }
-
-    public TennisPlayer getSecondPlayer() {
-        return secondPlayer;
     }
 
     protected abstract T getInitScore();

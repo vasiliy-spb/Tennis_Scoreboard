@@ -36,8 +36,8 @@ public interface DtoModelMatchMapper {
 
         return new OngoingMatchDto(
                 id,
-                firstPlayer.getName(),
-                secondPlayer.getName(),
+                firstPlayer.name(),
+                secondPlayer.name(),
                 tennisMatch.getCurrentGameValue(firstPlayer),
                 tennisMatch.getCurrentGameValue(secondPlayer),
                 tennisMatch.getCurrentSetValue(firstPlayer),
@@ -45,7 +45,7 @@ public interface DtoModelMatchMapper {
                 tennisMatch.getScoreValue(firstPlayer),
                 tennisMatch.getScoreValue(secondPlayer),
                 tennisMatch.isFinished(),
-                winner != null ? winner.getName() : null
+                winner != null ? winner.name() : null
         );
     }
 }

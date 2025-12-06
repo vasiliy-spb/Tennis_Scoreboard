@@ -1,6 +1,7 @@
 package dev.chearcode.model;
 
 public class Game extends BaseLevel<Game.Point> {
+    private static final String WINNER_SCORE_VALUE = "GAME";
     private boolean finished = false;
 
     public Game(TennisPlayer firstPlayer, TennisPlayer secondPlayer) {
@@ -50,10 +51,14 @@ public class Game extends BaseLevel<Game.Point> {
 
     @Override
     public String getScoreValue(TennisPlayer player) {
-        if (finished && player.equals(getWinner())) {
-            return "GAME";
+        if (finishCondition() && isWinner(player)) {
+            return WINNER_SCORE_VALUE;
         }
-        return scores.get(player).getDisplay();
+        return scores.get(player).display();
+    }
+
+    private boolean isWinner(TennisPlayer player) {
+        return player.equals(getWinner());
     }
 
     protected enum Point {
@@ -69,7 +74,7 @@ public class Game extends BaseLevel<Game.Point> {
             this.display = display;
         }
 
-        public String getDisplay() {
+        public String display() {
             return display;
         }
     }
