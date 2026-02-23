@@ -10,11 +10,13 @@ import java.util.Objects;
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
-@Table(name = "players", indexes = {
+@Table(name = Player.TABLE_NAME, indexes = {
         @Index(name = "uq_players_name", columnList = "name", unique = true)
 })
 public class Player {
     private static final int MAX_NAME_LENGTH = 120;
+    static final String TABLE_NAME = "players";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(updatable = false)
