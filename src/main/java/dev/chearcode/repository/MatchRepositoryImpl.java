@@ -29,7 +29,7 @@ public class MatchRepositoryImpl implements MatchRepository {
     private static final String FIND_ALL_BY_PLAYER_HQL = FIND_ALL_HQL + FILTER_BY_NAME_HQL + ORDER_HQL;
     private static final String COUNT_ALL_BY_PLAYER_HQL = COUNT_ALL_HQL + FILTER_BY_NAME_HQL;
     private static final String INSERT_HQL = """
-            INSERT INTO matches (first_player_id, second_player_id, winner_id)
+            INSERT INTO tennis_matches (first_player_id, second_player_id, winner_id)
             VALUES (
                 (SELECT ID FROM FINAL TABLE (MERGE INTO players (name) KEY (name) VALUES (:firstPlayerName))),
                 (SELECT ID FROM FINAL TABLE (MERGE INTO players (name) KEY (name) VALUES (:secondPlayerName))),

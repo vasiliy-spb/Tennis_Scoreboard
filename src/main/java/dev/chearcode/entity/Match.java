@@ -19,7 +19,7 @@ public class Match {
     private static final String SECOND_PLAYER_COLUMN_NAME = "second_player_id";
     private static final String WINNER_COLUMN_NAME = "winner_id";
 
-    static final String TABLE_NAME = "matches";
+    static final String TABLE_NAME = "tennis_matches";
     static final String PLAYERS_CONSTRAINT_SQL = FIRST_PLAYER_COLUMN_NAME + "!=" + SECOND_PLAYER_COLUMN_NAME;
     static final String PLAYERS_CONSTRAINT_NAME = "different_players";
     static final String WINNER_CONSTRAINT_SQL =
